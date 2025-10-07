@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+    <head>
+     <style>
+        h1{
+            text-align: center;
+            color:orangered;
+            font-weight: bolder;
+            font-size: 3em;
+
+        }
+        .container{
+            display:grid;
+            grid-template-columns: auto auto auto auto auto auto;
+            text-align: center;
+            justify-content: center;
+        }
+       
+        .item2{
+            grid-column:2 /span 4;
+            grid-row: 1 /span 3;
+            width:600px;
+            height:300px;
+            position:relative;
+        }
+        img{
+            border-radius: 40%;
+            cursor: grab;
+        }
+        .item10,.item11{
+            padding-top: 30px;
+        }
+        .dropped {
+        position: absolute; 
+        width: 60px;
+        pointer-events: none; 
+    }
+    .bigdropped{
+        position: absolute; 
+        width: 200px;
+        pointer-events: none;
+    }
+
+     </style>
+     
+    </head>
+    <body style="background-color: beige;background-image: url('images/background1.png');background-repeat: no-repeat;background-size: cover;">
+        <h1>ഓണസദ്യ</h1>
+        <div class="container">
+        <div class="item1"><img id="img1" ondragstart="dragstartHandler(event)" src="images/rice.png" width="150px" draggable="true"/></div>
+        <div class="item2" id="leaf" ondragover="dragoverHandler(event)" ondrop="dropHandler(event)" style="background-image: url('images/bananaleaf.png');background-size: contain;background-repeat: no-repeat;"></div>
+        <div class="item3"><img id="img2" src="images/sambar.png" ondragstart="dragstartHandler(event)" width="100px" draggable="true"/></div>
+        <div class="item4"><img id="img3" src="images/avial1.png" ondragstart="dragstartHandler(event)" width="100px" draggable="true"/></div>
+        <div class="item5"><img id="img4" src="images/thoran.png" ondragstart="dragstartHandler(event)" width="100px" draggable="true"/></div>
+        <div class="item6"><img id="img5" src="images/injicurry.png" ondragstart="dragstartHandler(event)" width="100px" draggable="true"/></div>
+        <div class="item7"><img id="img6" src="images/erissery.png" width="100px" ondragstart="dragstartHandler(event)" draggable="true"/></div>
+        <div class="item8"><img id="img7" src="images/kalan.png" width="100px" ondragstart="dragstartHandler(event)" draggable="true"/></div>
+        <div class="item9"><img id="img8" src="images/pickle.png" width="100px" ondragstart="dragstartHandler(event)" draggable="true"/></div>
+        <div class="item10"><img id="img9" src="images/payasam1.png" width="100px" ondragstart="dragstartHandler(event)" draggable="true"/></div>
+        <div class="item11"><img id="img10" src="images/payasam2.png" width="100px" ondragstart="dragstartHandler(event)" draggable="true"/></div>
+        <div class="item12"><img id="img11" src="images/pappadam.png" width="100px" ondragstart="dragstartHandler(event)" draggable="true"/></div>
+        <div class="item13"><img id="img12" src="images/pazham.png" width="100px" ondragstart="dragstartHandler(event)" draggable="true"/></div>
+        </div>
+        <script>
+        let draggedId = null;
+        function dragstartHandler(e){
+          e.dataTransfer.setData("text",e.target.id);
+        }
+        function dragoverHandler(e){
+          e.preventDefault();
+        }
+        
+    function dropHandler(e){
+      e.preventDefault();
+      const leaf = document.getElementById("leaf");
+      const draggedId = e.dataTransfer.getData("text"); 
+      const draggedEl = document.getElementById(draggedId);
+
+      if (draggedEl) {
+        const clone = draggedEl.cloneNode(true);
+        if(draggedId==='img1'){
+            clone.classList.add("bigdropped");
+        }else{
+        clone.classList.add("dropped");
+        }
+        const rect = leaf.getBoundingClientRect();
+        clone.style.left = (e.clientX - rect.left - 40) + "px";
+        clone.style.top = (e.clientY - rect.top - 40) + "px";
+
+        leaf.appendChild(clone);
+      }
+    }
+     </script>
+    </body>
+</html>
